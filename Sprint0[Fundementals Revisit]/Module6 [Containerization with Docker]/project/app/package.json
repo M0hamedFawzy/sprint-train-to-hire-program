@@ -1,0 +1,12 @@
+{
+  "name": "nimbus-diagnostics",
+  "version": "1.0.0",
+  "description": "NimbusDeploy Support Dashboard",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}

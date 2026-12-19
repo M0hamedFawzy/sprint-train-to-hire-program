@@ -1,0 +1,34 @@
+To: ML Data Prep Team
+From: Mohamed Fawzy, Junior MLOps Engineer
+CC: Yuki Tanaka, Senior MLOps Engineer
+Subject: Log Cleanup Pipeline
+
+Hi team,
+
+Following up on the server log dump we received from our new enterprise client, I have prepared a lightweight shell pipeline to isolate error entries, remove consecutive duplicate records, and format the result for the data science team's intrusion detection model.
+
+Since we are working in an isolated, headless Ubuntu environment running in a virtual machine (VM), this approach uses standard Linux text utilities rather than a graphical application or a separate script. The pipeline passes data directly between commands and does not create intermediate temporary files.
+
+Proposed Pipeline One-Liner:
+
+cat raw_logs-csv.csv | grep -i 'ERROR' | uniq | tr '\n' ',' > output/cleaned_logs.csv
+
+Step-by-Step Breakdown:
+
+1. cat: Reads raw_logs-csv.csv and writes its contents to standard output. This provides the input stream for the next command in the pipeline.
+
+2. grep: The -i option makes the search case-insensitive. grep -i 'ERROR' keeps only lines containing ERROR, whether the text appears as ERROR, error, or another capitalization.
+
+3. uniq: Removes consecutive identical lines from the filtered stream. In the supplied log data, repeated identical entries appear next to one another, so uniq keeps one copy of each consecutive group. Note that uniq does not remove duplicates that are separated by other lines.
+
+4. tr: Replaces each newline character (\n) with a comma (,). This joins the filtered records into one continuous, comma-separated line. Because every newline is replaced, the resulting line also ends with a comma.
+
+5. Output Redirection (>): Writes the final output from the pipeline to output/cleaned_logs.csv. The > operator creates the file if it does not exist and overwrites it if it already exists. The output directory must already exist.
+
+Please review the above command and breakdown. If this looks good to the data science team, we can immediately run this against raw_logs-csv.csv in the secure temporary directory and feed it into the model.
+
+Best regards,
+
+Mohamed Fawzy
+Junior MLOps Engineer
+TerminalMind Labs

@@ -1,0 +1,31 @@
+Subject: End-of-Month Executive Sales Report & Data Quality Findings
+
+Hi Elena,
+
+Please find attached the end-of-month executive sales report (exported as `report_export.csv`), as requested. This report consolidates our customer, order, and product data, specifically highlighting our high-value customers (total purchases > $50) with completed transactions in the Tech categories. 
+
+While compiling this report, Elena and I also investigated the recent concerns raised by the customer service team regarding disconnected transactions. I ran a structural data quality check on our production tables and identified a specific issue with "orphan" records—these are active orders in our system that are not linked to any valid customer profile.
+
+Here are the specific findings from my analysis:
+
+### 1. Data Quality Findings
+**Total Orphan Records Found:** 
+3 Orphan Records found!
+
+### 2. Methodology & Technical Breakdown
+**Why these records were previously hidden:** 
+`INNER JOIN` only shows matching records, it will **hide** orphans. To find them, we use a `LEFT JOIN`. 
+A `LEFT JOIN` returns *all* records from the left table (`orders`), and the matched records from the right table (`customers`). If there is no match, the result is `NULL` on the right side.
+
+### 3. Reporting Impact 
+**How this affects our reporting:** 
+The 3 orphan orders will be excluded from our standard reports because INNER JOIN only returns orders with matching customers. This reduces the total row count by 3 and may also cause our reported revenue to be lower than the actual revenue, since the products associated with these orders will not be included in the sales calculations.
+
+I have included my SQL script (`sales_report_queries.sql`) which details both the consolidated sales query and the specific data quality check used to isolate these orphan records. 
+
+Please let me know if you would like me to work with the data engineering team to quarantine or patch these disconnected order records before we finalize the quarterly earnings.
+
+Best regards,
+
+Mohamed Fawzy,
+Junior Database Analyst, CartGrid E-commerce

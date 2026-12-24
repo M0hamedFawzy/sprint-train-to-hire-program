@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dot Bookstore - Join the Global Book Club</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #e74c3c;
+            --background-color: #fcfcfc;
+            --text-color: #333333;
+            --accent-color: #ecf0f1;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Georgia', serif;
+        }
+
+        body {
+            background-color: var(--background-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 2rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .powered-by {
+            font-size: 0.9rem;
+            font-style: italic;
+            opacity: 0.8;
+            font-family: 'Arial', sans-serif;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 5rem 2rem;
+            background: linear-gradient(rgba(44, 62, 80, 0.05), rgba(44, 62, 80, 0.1));
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 2rem auto;
+            color: #555;
+            font-family: 'Arial', sans-serif;
+        }
+
+        .features {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            padding: 4rem 5%;
+            flex-wrap: wrap;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            max-width: 300px;
+            text-align: center;
+            border-top: 4px solid var(--secondary-color);
+        }
+
+        .feature-card h3 {
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        .feature-card p {
+            font-size: 0.95rem;
+            font-family: 'Arial', sans-serif;
+        }
+
+        .waitlist-section {
+            background-color: var(--accent-color);
+            padding: 4rem 2rem;
+            text-align: center;
+            border-top: 1px solid #ddd;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .waitlist-section h2 {
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        .waitlist-section p {
+            margin-bottom: 2rem;
+            font-family: 'Arial', sans-serif;
+        }
+
+        /* Fake Form Styling - No actual form tags */
+        .fake-form-container {
+            max-width: 500px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .fake-input {
+            padding: 12px 15px;
+            font-size: 1rem;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-family: 'Arial', sans-serif;
+            width: 100%;
+        }
+
+        .fake-button {
+            padding: 12px 20px;
+            font-size: 1.1rem;
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s ease;
+        }
+
+        .fake-button:hover {
+            background-color: #c0392b;
+        }
+
+        .status-message {
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            color: var(--secondary-color);
+            font-style: italic;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            background-color: var(--primary-color);
+            color: white;
+            font-family: 'Arial', sans-serif;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">Dot Bookstore</div>
+        <div class="powered-by">An initiative by LitSphere</div>
+    </header>
+
+    <section class="hero">
+        <h1>Discover Your Next Great Read Together</h1>
+        <p>LitSphere is proud to introduce Dot Bookstore — a new space dedicated to exploring and sharing literature with book communities globally. Get ready to dive into curated collections, lively discussions, and exclusive author Q&As.</p>
+    </section>
+
+    <section class="features">
+        <div class="feature-card">
+            <h3>Global Communities</h3>
+            <p>Connect with readers from around the world who share your specific literary niches and passions.</p>
+        </div>
+        <div class="feature-card">
+            <h3>Curated Selections</h3>
+            <p>Every month, our editorial team handpicks a selection of titles guaranteed to spark meaningful conversations.</p>
+        </div>
+        <div class="feature-card">
+            <h3>Author Interactions</h3>
+            <p>Gain access to live Q&A sessions, reading guides, and behind-the-scenes content from your favorite writers.</p>
+        </div>
+    </section>
+
+    <section class="waitlist-section">
+        <h2>Join the Book Club Waitlist</h2>
+        <p>We are launching soon! Drop your email below to be the first to know when we open our doors. (Coming Soon)</p>
+        
+        <!-- Note: This is a purely structural layout. There is no form submission capability. -->
+        <div class="fake-form-container">
+            <input type="text" class="fake-input" placeholder="Your Name" readonly>
+            <input type="email" class="fake-input" placeholder="Email Address" readonly>
+            <button class="fake-button" disabled>Sign Up for Early Access</button>
+            <div class="status-message">Data collection is currently inactive. Please check back later!</div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2023 LitSphere. All rights reserved. Dot Bookstore is a LitSphere initiative.</p>
+    </footer>
+
+</body>
+</html>
